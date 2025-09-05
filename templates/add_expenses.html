@@ -1,0 +1,57 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<style>
+    body {
+        background: linear-gradient(135deg, #f0f4f8 0%, #d9e2ec 100%);
+        min-height: 100vh;
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    .form-container {
+        max-width: 500px;
+        margin: 50px auto;
+        background: #fff;
+        padding: 30px;
+        border-radius: 15px;
+        box-shadow: 0px 8px 20px rgba(0,0,0,0.1);
+    }
+
+    h2 {
+        text-align: center;
+        margin-bottom: 25px;
+        color: #333;
+        font-weight: bold;
+    }
+
+    .form-control {
+        border-radius: 10px;
+        padding: 12px;
+    }
+
+    .btn {
+        border-radius: 10px;
+        width: 100%;
+        font-size: 16px;
+        font-weight: 500;
+        padding: 10px;
+    }
+</style>
+
+<div class="form-container">
+    <h2>{{ 'Edit' if expense else 'Add' }} Expense</h2>
+    <form method="POST">
+        <input type="text" name="title" value="{{ expense.title if expense else '' }}" placeholder="Expense Title" class="form-control mb-3" required>
+        <input type="number" name="amount" step="0.01" value="{{ expense.amount if expense else '' }}" placeholder="Amount" class="form-control mb-3" required>
+        <input type="date" name="date" value="{{ expense.date if expense else '' }}" class="form-control mb-3" required>
+        <select name="category_id" class="form-control mb-3" required>
+            <option value="" disabled selected>Select Category</option>
+            {% for cat in categories %}
+            <option value="{{ cat.id }}" {% if expense and expense.category_id == cat.id %}selected{% endif %}>{{ cat.name }}</option>
+            {% endfor %}
+        </select>
+        <button type="submit" class="btn btn-success">Save</button>
+    </form>
+</div>
+
+{% endblock %}

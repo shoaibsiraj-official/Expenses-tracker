@@ -1,0 +1,100 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<style>
+    body {
+        background: linear-gradient(135deg, #aacff4 0%, #76f581 100%);
+        min-height: 100vh;
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    .dashboard-container {
+        max-width: 900px;  /* content ka width control */
+        margin: 0 auto;    /* center horizontally */
+        padding: 30px;
+    }
+
+    h2 {
+        margin-bottom: 20px;
+        color: #333;
+    }
+
+    .btn {
+        margin-right: 10px;
+        margin-bottom: 10px;
+    }
+
+    .ai-suggestions {
+        background: #fff;
+        padding: 15px 20px;
+        border-radius: 12px;
+        box-shadow: 0px 4px 12px rgba(0,0,0,0.1);
+        margin-bottom: 20px;
+    }
+
+    .ai-suggestions h5 {
+        margin-bottom: 10px;
+    }
+
+    table {
+        background: #fff;
+        border-radius: 12px;
+        overflow: hidden;
+        box-shadow: 0px 4px 12px rgba(0,0,0,0.05);
+    }
+
+    canvas {
+        background: #fff;
+        border-radius: 12px;
+        padding: 15px;
+        box-shadow: 0px 4px 12px rgba(0,0,0,0.05);
+        margin-bottom: 20px;
+        width: 100% !important;
+    }
+</style>
+
+<div class="dashboard-container">
+    <h2>Welcome, {{ username }} 👋</h2>
+    <div class="d-flex flex-wrap align-items-center mb-3">
+        <a href="{{ url_for('add_expense') }}" class="btn btn-outline-primary">+ Add Expense</a>
+        <a href="{{ url_for('list_categories') }}" class="btn btn-outline-secondary">Manage Categories</a>
+        <a href="{{ url_for('logout') }}" class="btn btn-outline-danger ms-auto">Logout</a>
+    </div>
+
+    {% if suggestions %}
+    <div class="ai-suggestions">
+        <h5>💡 AI Suggestions:</h5>
+        <ul>
+            {% for suggestion in suggestions %}
+                <li>{{ suggestion }}</li>
+            {% endfor %}
+        </ul>
+    </div>
+    {% endif %}
+
+    <canvas id="expenseChart" height="100"></canvas>
+
+    <table class="table table-striped mt-4">
+        <thead>
+            <tr>
+                <th>Title</th><th>Amount</th><th>Category</th><th>Date</th><th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for exp in expenses %}
+            <tr>
+                <td>{{ exp.title }}</td>
+                <td>₹{{ exp.amount }}</td>
+                <td>{{ exp.category.name if exp.category else 'N/A' }}</td>
+                <td>{{ exp.date }}</td>
+                <td>
+                    <a href="{{ url_for('edit_expense', id=exp.id) }}" class="btn btn-sm btn-warning">Edit</a>
+                    <a href="{{ url_for('delete_expense', id=exp.id) }}" class="btn btn-sm btn-danger">Delete</a>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+{% endblock %}
